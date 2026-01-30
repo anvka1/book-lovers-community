@@ -1,0 +1,19 @@
+.hero {
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 32px 24px;
+}

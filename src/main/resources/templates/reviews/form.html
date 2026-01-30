@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Twoja recenzja</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/review.css"> <!-- nowy css -->
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Wszystkie książki</a>
+        <a th:href="@{/shelves}">Moje półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+
+<section class="container review-section">
+
+    <div class="review-card">
+
+        <h2>✍ Twoja recenzja</h2>
+
+        <form th:action="@{'/books/' + ${bookId} + '/review'}" method="post" class="review-form">
+
+            <input type="hidden" name="bookId" th:value="${bookId}">
+            <input type="hidden" name="id" th:value="${review.id}">
+
+            <!-- Gwiazdki -->
+            <div class="rating-box">
+                <label>Twoja ocena:</label>
+                <div class="rating-stars">
+                    <th:block th:each="i : ${#numbers.sequence(10,1)}">
+                        <input type="radio" th:id="'star' + ${i}" name="rating" th:value="${i}"
+                               th:checked="${review.rating == i}">
+                        <label th:for="'star' + ${i}" class="star">★</label>
+                    </th:block>
+                </div>
+            </div>
+
+            <textarea name="comment"
+                      rows="4"
+                      class="review-textarea"
+                      placeholder="Twoja recenzja... (opcjonalnie)"
+                      th:text="${review.comment}"></textarea>
+
+            <button type="submit" class="btn-primary">💾 Zapisz</button>
+        </form>
+
+
+        <form th:if="${review.id != null}"
+              th:action="@{'/books/' + ${bookId} + '/review/' + ${review.id} + '/delete'}"
+              method="post"
+              class="review-delete-form">
+            <button type="submit" class="btn-delete">🗑 Usuń recenzję</button>
+        </form>
+
+        <a th:href="@{'/books/' + ${bookId}}" class="link-accent">⟵ Powrót do książki</a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

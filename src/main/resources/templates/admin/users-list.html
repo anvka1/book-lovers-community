@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Użytkownicy — Admin</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+    <link rel="stylesheet" href="/css/pages/admin-users.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Książki</a>
+        <a th:href="@{/shelves}">Półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+<section class="container admin-section">
+
+    <a th:href="@{/admin}" class="link-accent">⟵ Powrót</a>
+
+    <h1>👥 Lista użytkowników</h1>
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Login</th>
+                <th>Email</th>
+                <th>Rola</th>
+                <th>Status</th>
+                <th>Akcja</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.role}"></td>
+
+                <td>
+                    <span th:if="${u.enabled}" class="status-active">Aktywny</span>
+                    <span th:if="${!u.enabled}" class="status-blocked">Zablokowany</span>
+                </td>
+
+                <td class="user-actions">
+                    <!-- BLOKOWANIE -->
+                    <form th:if="${u.enabled}"
+                          th:action="@{'/admin/users/block/' + ${u.id}}"
+                          method="post">
+                        <button type="submit" class="btn-delete"
+                                onclick="return confirm('Zablokować użytkownika?')">
+                            Zablokuj
+                        </button>
+                    </form>
+
+                    <!-- ODBLOKOWANIE -->
+                    <form th:if="${!u.enabled}"
+                          th:action="@{'/admin/users/unblock/' + ${u.id}}"
+                          method="post">
+                        <button type="submit" class="btn-primary"
+                                onclick="return confirm('Odblokować użytkownika?')">
+                            Odblokuj
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+</body>
+</html>

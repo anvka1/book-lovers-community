@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GŁÓWNY CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+
+        <span sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}">Logowanie</a>
+            <a th:href="@{/auth/register}">Rejestracja</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+<!-- LOGIN -->
+<section class="login-section">
+    <div class="login-card">
+        <h2>Zaloguj się</h2>
+
+        <form th:action="@{/auth/login}" method="post" class="login-form">
+            <input type="text" name="username" placeholder="Login" required>
+            <input type="password" name="password" placeholder="Hasło" required>
+            <button type="submit" class="btn-primary">Zaloguj</button>
+        </form>
+
+        <p class="login-info">
+            Nie masz konta?
+            <a th:href="@{/auth/register}" class="link-accent">Zarejestruj się</a>
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

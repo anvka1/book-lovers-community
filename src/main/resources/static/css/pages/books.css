@@ -1,0 +1,245 @@
+/* ====== BOOK DETAILS (DETAILS.HTML) ====== */
+
+.book-details {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Tytuł */
+.book-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Wrapper na dwie kolumny */
+.book-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+/* ====== LEWA KOLUMNA ====== */
+.book-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.book-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 1rem;
+}
+
+/* Dodawanie na półkę */
+.shelf-add {
+    margin-top: 12px;
+}
+
+.form-inline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.warning-text {
+    margin-top: 6px;
+    color: #b30000;
+    font-size: 0.9rem;
+}
+
+.auth-info {
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+/* ====== PRAWA KOLUMNA (STATYSTYKI) ====== */
+
+.book-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Główne podsumowanie ocen */
+.rating-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rating-stars {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.star-full {
+    color: gold;
+}
+
+.star-empty {
+    color: #ccc;
+}
+
+/* duża liczba typu "8.3/10" */
+.rating-main {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.rating-number {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.rating-outof {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.rating-extra {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Rozkład ocen */
+.rating-distribution {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dist-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.dist-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.dist-score {
+    width: 18px;
+    font-weight: 600;
+    font-family: monospace;
+}
+
+.dist-stars {
+    font-size: 0.9rem;
+}
+
+.dist-count {
+    opacity: 0.8;
+    font-size: 0.85rem;
+}
+
+/* ====== ALERTY ====== */
+.alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.alert-success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.alert-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+/* ====== RECENZJE ====== */
+
+.reviews {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reviews-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.reviews-empty {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.review-item {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.review-user {
+    font-weight: 600;
+}
+
+.review-stars {
+    font-size: 0.95rem;
+}
+
+.review-comment {
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+
+.review-action {
+    margin-top: 10px;
+}
+
+.review-link {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.review-link:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ====== RESPONSYWNOŚĆ ====== */
+
+@media (max-width: 900px) {
+    .book-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .book-title {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .rating-number {
+        font-size: 1.6rem;
+    }
+}

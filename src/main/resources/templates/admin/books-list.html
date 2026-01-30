@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Książki — Admin</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+    <link rel="stylesheet" href="/css/pages/admin-books.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Książki</a>
+        <a th:href="@{/shelves}">Półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+<section class="container admin-section">
+
+    <div class="admin-header">
+        <h1>📚 Lista książek</h1>
+        <a th:href="@{/admin/books/add}" class="btn-primary">➕ Dodaj książkę</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tytuł</th>
+                <th>Autor</th>
+                <th>Rok</th>
+                <th>ISBN</th>
+                <th>Akcje</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="b : ${books}">
+                <td th:text="${b.id}"></td>
+                <td th:text="${b.title}"></td>
+                <td th:text="${b.authorName}"></td>
+                <td th:text="${b.publicationYear}"></td>
+                <td th:text="${b.isbn}"></td>
+                <td class="admin-actions">
+                    <a th:href="@{'/admin/books/edit/' + ${b.id}}"
+                       class="btn-secondary">
+                        ✏ Edytuj
+                    </a>
+                    <form th:action="@{'/admin/books/delete/' + ${b.id}}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit"
+                                class="btn-delete"
+                                onclick="return confirm('Na pewno usunąć książkę?')">
+                            🗑 Usuń
+                        </button>
+
+                    </form>
+
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a th:href="@{/admin}" class="link-accent">⟵ Powrót do panelu admina</a>
+
+</section>
+
+</body>
+</html>

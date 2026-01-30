@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Moje półki</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+
+        <span sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}">Logowanie</a>
+            <a th:href="@{/auth/register}">Rejestracja</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+
+<section class="shelves-section container">
+
+    <!-- HEADER W FORMIE TOOLBARA -->
+    <div class="shelves-header">
+        <h2>📚 Moje półki</h2>
+        <button class="btn-primary" onclick="document.getElementById('addShelfModal').showModal()">
+            ➕ Dodaj półkę
+        </button>
+    </div>
+
+    <!-- LISTA PÓŁEK -->
+    <div class="shelves-list">
+
+        <div th:each="s : ${shelves}" class="shelf-card">
+
+            <div class="shelf-row">
+
+                <a th:href="@{'/shelves/' + ${s.id}}" class="shelf-name">
+                    <span th:text="${s.name}"></span>
+                </a>
+
+                <span class="shelf-type">
+                    (<span th:text="${s.type}"></span>)
+                </span>
+
+            </div>
+
+            <div class="shelf-actions">
+
+                <span th:if="${s.type == 'SYSTEM'}" class="shelf-lock">
+                    🔒 domyślna
+                </span>
+
+                <form th:if="${s.type != 'SYSTEM'}"
+                      th:action="@{/shelves/delete/{id}(id=${s.id})}"
+                      method="post">
+                    <button type="submit" class="btn-delete">Usuń</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========== MODAL DODAWANIA PÓŁKI ========== -->
+<dialog id="addShelfModal" class="modal">
+    <form th:action="@{/shelves/add}" method="post" class="modal-box">
+        <h3>➕ Dodaj półkę</h3>
+
+        <input type="text" name="name" placeholder="Nazwa półki" required>
+
+        <div class="modal-actions">
+            <button type="button" onclick="document.getElementById('addShelfModal').close()">
+                Anuluj
+            </button>
+            <button type="submit" class="btn-primary">Dodaj</button>
+        </div>
+    </form>
+</dialog>
+
+</body>
+</html>

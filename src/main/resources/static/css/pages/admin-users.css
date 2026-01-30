@@ -1,0 +1,64 @@
+/* Wrapper */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+/* Tabela */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.95rem;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.admin-table thead {
+    background: var(--surface-alt, #eee8dd);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(0,0,0,0.04);
+}
+
+/* Statusy */
+.status-active {
+    color: green;
+    font-weight: 600;
+}
+
+.status-blocked {
+    color: red;
+    font-weight: 600;
+}
+
+/* Akcje */
+.user-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Responsywność */
+@media (max-width: 600px) {
+    .admin-table th,
+    .admin-table td {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .user-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+}

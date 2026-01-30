@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Edycja profilu</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/profile.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+<section class="container profile-edit-layout">
+
+    <div class="profile-edit-card">
+        <h2>✏ Edytuj profil</h2>
+
+        <form th:action="@{'/profile/edit'}" method="post" class="profile-edit-form">
+
+            <!-- Sekcja: Avatar -->
+            <div class="edit-section">
+                <h3>👤 Avatar</h3>
+
+                <div class="edit-avatar-row">
+                    <img class="edit-avatar-preview"
+                         th:src="${user.avatarUrl != null ? user.avatarUrl : 'https://via.placeholder.com/120'}"
+                         alt="Avatar">
+
+                    <div class="edit-fields">
+                        <label>
+                            URL avatara:
+                            <input type="text" name="avatarUrl" th:value="${user.avatarUrl}" placeholder="https://...">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sekcja: Bio -->
+            <div class="edit-section">
+                <h3>📝 Bio</h3>
+                <textarea name="bio" rows="3" placeholder="Kilka słów o Tobie..." th:text="${user.bio}"></textarea>
+            </div>
+
+            <!-- Sekcja: Dane czytelnicze -->
+            <div class="edit-section">
+                <h3>📅 Cele czytelnicze</h3>
+                <label>
+                    Cel czytelniczy na ten rok:
+                    <input type="number" name="readingGoal" th:value="${user.readingGoal}">
+                </label>
+            </div>
+
+            <div class="edit-actions">
+                <button type="submit" class="btn-primary">💾 Zapisz</button>
+                <a th:href="@{'/profile'}" class="btn-secondary">⟵ Powrót</a>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+</body>
+</html>

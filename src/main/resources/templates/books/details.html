@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.title} + ' - Szczegóły'">Szczegóły książki</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+
+        <span sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}">Logowanie</a>
+            <a th:href="@{/auth/register}">Rejestracja</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+<section class="book-details container">
+
+    <!-- ALERTY -->
+    <div class="alerts">
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+    </div>
+
+    <h1 class="book-title" th:text="${book.title}">Tytuł</h1>
+
+    <div class="book-wrapper">
+
+        <!-- LEWA KOLUMNA -->
+        <div class="book-left">
+
+            <div class="book-meta">
+                <div>Autor: <strong th:text="${book.authorName}"></strong></div>
+                <div>Kategoria: <span th:text="${book.category}"></span></div>
+                <div>Rok wydania: <span th:text="${book.publicationYear}"></span></div>
+                <div>ISBN: <span th:text="${book.isbn}"></span></div>
+            </div>
+
+            <!-- DODAWANIE NA PÓŁKĘ -->
+            <div sec:authorize="isAuthenticated()" class="shelf-add">
+                <form th:action="@{/userbooks/add}" method="post" class="form-inline">
+                    <input type="hidden" name="bookId" th:value="${book.id}">
+                    <select name="shelfId" required>
+                        <option value="" disabled selected>Wybierz półkę...</option>
+                        <option th:each="s : ${shelves}" th:value="${s.id}" th:text="${s.name}"></option>
+                    </select>
+                    <button type="submit" class="btn-primary">Dodaj na półkę</button>
+                </form>
+
+                <p th:if="${#lists.isEmpty(shelves)}" class="warning-text">
+                    Nie masz jeszcze żadnych półek — utwórz półkę w panelu „Moje półki” 📚
+                </p>
+            </div>
+
+            <div sec:authorize="isAnonymous()" class="auth-info">
+                <a th:href="@{/auth/login}" class="link-accent">Zaloguj się</a>, aby dodać książkę 📚
+            </div>
+
+        </div>
+
+        <!-- PRAWA KOLUMNA -->
+        <div class="book-right">
+
+            <div class="rating-summary" th:if="${reviewCount > 0}">
+                <div class="rating-stars">
+                    <span th:utext="${#strings.repeat('★', avgRating.intValue())}" class="star-full"></span>
+                    <span th:utext="${#strings.repeat('☆', 10 - avgRating.intValue())}" class="star-empty"></span>
+                </div>
+
+                <div class="rating-main">
+                    <strong class="rating-number" th:text="${#numbers.formatDecimal(avgRating, 1, 1)}">0.0</strong>
+                    <span class="rating-outof">/10</span>
+                </div>
+
+                <div class="rating-extra">
+                    <span th:text="${reviewCount}"></span> ocen •
+                    <span>👥</span> <span th:text="${readersCount}"></span> czytelników
+                </div>
+            </div>
+
+            <div class="rating-distribution" th:if="${reviewCount > 0}">
+                <h4 class="dist-title">📈 Rozkład ocen</h4>
+                <div th:each="row : ${ratingDistribution}" class="dist-row">
+                    <span class="dist-score" th:text="${row.rating}"></span>
+                    <span class="dist-stars star-full" th:utext="${#strings.repeat('★', row.rating)}"></span>
+                    <span class="dist-stars star-empty" th:utext="${#strings.repeat('☆', 10 - row.rating)}"></span>
+                    <span class="dist-count">
+                        (<span th:text="${row.count}"></span>)
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- RECENZJE -->
+<section class="reviews container">
+
+    <h3 class="reviews-title">✍️ Recenzje czytelników</h3>
+
+    <div th:if="${#lists.isEmpty(reviews)}" class="reviews-empty">
+        <em>Nie dodano jeszcze żadnej recenzji.</em>
+    </div>
+
+    <div th:each="rev : ${reviews}" class="review-item">
+        <div class="review-user" th:text="${rev.username}"></div>
+        <div class="review-stars">
+            <span class="star-full" th:utext="${#strings.repeat('★', rev.rating)}"></span>
+            <span class="star-empty" th:utext="${#strings.repeat('☆', 10 - rev.rating)}"></span>
+        </div>
+        <p class="review-comment" th:text="${rev.comment}"></p>
+    </div>
+
+    <div sec:authorize="isAuthenticated()" class="review-action">
+        <a th:href="@{'/books/' + ${book.id} + '/review'}" class="link-accent review-link">
+            <span th:if="${userReview == null}">➕ Napisz swoją recenzję</span>
+            <span th:if="${userReview != null}">✏ Edytuj swoją recenzję</span>
+        </a>
+    </div>
+
+    <div sec:authorize="isAnonymous()" class="auth-info">
+        <a th:href="@{/auth/login}" class="link-accent">Zaloguj się</a>, aby dodać recenzję ✍️
+    </div>
+
+</section>
+
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(e => e.style.display = 'none');
+    }, 4000);
+</script>
+
+</body>
+</html>

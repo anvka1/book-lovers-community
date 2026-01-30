@@ -1,0 +1,73 @@
+.review-section {
+    padding: 24px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.review-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    resize: vertical;
+    font-size: 0.95rem;
+    background: var(--surface);
+}
+
+/* Gwiazdki */
+.rating-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 4px;
+    flex-direction: row-reverse;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.star {
+    font-size: 26px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.15s;
+}
+
+.rating-stars input:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #d4a200; /* ładny złoty */
+}
+
+.review-delete-form {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.link-accent {
+    font-size: 0.9rem;
+}

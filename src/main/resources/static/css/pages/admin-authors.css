@@ -1,0 +1,42 @@
+/* FORM DODAWANIA AUTORA */
+.admin-author-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.admin-author-form input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    background: var(--surface);
+}
+
+/* MNIEJSZA KARTA */
+.admin-form-card.small {
+    max-width: 500px;
+}
+
+/* TABELA */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+/* AKCJE */
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 600px) {
+    .admin-author-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

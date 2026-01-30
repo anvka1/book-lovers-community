@@ -1,0 +1,72 @@
+### Test GET books
+GET http://localhost:8080/books
+
+###
+
+### Test POST books
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Książka z IntelliJ",
+  "author": "Autor",
+  "publicationYear": 2024,
+  "category": "FANTASY"
+}
+
+###
+
+
+### Register user
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": "ania",
+  "email": "ania@test.pl",
+  "password": "secret",
+  "role": "USER"
+}
+
+###
+
+### Add book to user library
+POST http://localhost:8080/user-books?userId=1&bookId=1&status=WANT_TO_READ&bookshelfId=2
+
+###
+
+
+### Change status to READ
+PUT http://localhost:8080/user-books/1/status?status=READ
+
+###
+
+
+### Add review to user book
+PUT http://localhost:8080/user-books/1/review?rating=9&comment=Świetna książka!
+
+
+
+### Add book 1
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Harry Potter i Kamień Filozoficzny",
+  "author": "J.K. Rowling",
+  "publicationYear": 1997,
+  "category": "FANTASY"
+}
+
+###
+
+### Add book 2
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Władca Pierścieni",
+  "author": "J.R.R. Tolkien",
+  "publicationYear": 1954,
+  "category": "FANTASY"
+}

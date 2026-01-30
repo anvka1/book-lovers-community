@@ -1,0 +1,227 @@
+/* ===== SHELVES PAGE ===== */
+
+.shelves-section {
+    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.shelves-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shelf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shelf-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.shelf-name {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.shelf-name:hover {
+    text-decoration: underline;
+}
+
+.shelf-type {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.shelf-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.shelf-lock {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* FORMULARZ DODAWANIA NOWEJ PÓŁKI */
+.shelf-form {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.shelf-form input {
+    flex: 1;
+}
+
+/* BUTTON DELETE */
+.btn-delete {
+    background: #d9534f;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-delete:hover {
+    opacity: .85;
+}
+
+.separator {
+    margin: 20px 0;
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ===== RESPONSYWNOŚĆ LISTY PÓŁEK ===== */
+
+@media (max-width: 600px) {
+    .shelf-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .shelf-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+
+/* ===== BOOK CARD (WIDOK KONKRETNEJ PÓŁKI) ===== */
+
+.shelf-view {
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.shelf-empty {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+/* KSIĄŻKI W FORMACIE LISTY — FULL WIDTH */
+.shelf-books {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+/* KARTA KSIĄŻKI PEŁNOSZEROKO */
+.shelf-book-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.shelf-book-card:hover {
+    background: var(--surface-hover, #F7F3ED);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+/* CONTENT KSIĄŻKI */
+.shelf-book-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.shelf-book-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.shelf-book-author {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.shelf-book-link {
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 4px;
+}
+
+.shelf-book-link:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER — FUNKCJE KSIĄŻKI */
+.shelf-book-footer {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
+/* FORMULARZE W FOOTERZE */
+.move-form,
+.remove-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.move-form select {
+    padding: 6px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* PRZYCISKI FOOTER */
+.btn-small {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+/* ===== RESPONSYWNOŚĆ DLA FOOTERU ===== */
+
+@media (max-width: 600px) {
+
+    .shelf-book-footer {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .move-form,
+    .remove-form {
+        width: 100%;
+    }
+
+    .move-form select {
+        width: 100%;
+    }
+}

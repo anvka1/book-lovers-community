@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj książkę — Admin</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+    <link rel="stylesheet" href="/css/pages/admin-books-form.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Książki</a>
+        <a th:href="@{/shelves}">Półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+<section class="container admin-section">
+
+    <a th:href="@{/admin/books}" class="link-accent">⟵ Powrót do listy książek</a>
+
+    <div class="admin-form-card">
+
+        <h1>➕ Dodaj nową książkę</h1>
+
+        <form th:action="@{/admin/books/add}"
+              th:object="${book}"
+              method="post"
+              class="admin-book-form">
+
+            <!-- GRID -->
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label>Tytuł</label>
+                    <input type="text" th:field="*{title}" required>
+                </div>
+
+                <div class="form-field">
+                    <label>Autor</label>
+                    <select name="authorId" required>
+                        <option value="" disabled selected>Wybierz autora</option>
+                        <option th:each="a : ${authors}"
+                                th:value="${a.id}"
+                                th:text="${a.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Rok wydania</label>
+                    <input type="number" th:field="*{publicationYear}">
+                </div>
+
+                <div class="form-field">
+                    <label>ISBN</label>
+                    <input type="text" th:field="*{isbn}">
+                </div>
+
+                <div class="form-field full-width">
+                    <label>Kategoria</label>
+                    <select th:field="*{category}">
+                        <option th:each="c : ${categories}"
+                                th:value="${c.name()}"
+                                th:text="${c.name()}">
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">➕ Dodaj książkę</button>
+                <a th:href="@{/admin/books}" class="btn-secondary">Anuluj</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>

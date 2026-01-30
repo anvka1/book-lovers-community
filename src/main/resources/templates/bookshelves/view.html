@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Półka: ' + ${shelf.name}">Półka</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+
+        <span sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}">Logowanie</a>
+            <a th:href="@{/auth/register}">Rejestracja</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+<section class="shelf-view container">
+
+    <h2>📚 Półka: <span th:text="${shelf.name}"></span></h2>
+
+    <a th:href="@{/shelves}" class="link-accent">← Wróć do półek</a>
+
+    <hr class="separator"/>
+
+    <!-- Jeżeli brak książek -->
+    <div th:if="${#lists.isEmpty(books)}" class="shelf-empty">
+        <p>Na tej półce nie ma książek.</p>
+    </div>
+
+    <!-- Lista książek -->
+    <div class="shelf-books">
+
+        <div th:each="b : ${books}" class="shelf-book-card">
+
+            <div class="shelf-book-content">
+                <strong class="shelf-book-title" th:text="${b.bookTitle}">Tytuł</strong>
+                <div class="shelf-book-author" th:text="${b.bookAuthor}">Autor</div>
+                <a th:href="@{'/books/' + ${b.bookId}}" class="shelf-book-link">Szczegóły →</a>
+            </div>
+
+            <div class="shelf-book-footer">
+
+                <!-- PRZENOSZENIE -->
+                <form th:action="@{/userbooks/move}" method="post" class="move-form">
+                    <input type="hidden" name="userBookId" th:value="${b.id}"/>
+                    <select name="targetShelfId" required>
+                        <option value="" disabled selected>Przenieś na...</option>
+                        <option th:each="s : ${allShelves}"
+                                th:if="${s.id != shelf.id}"
+                                th:value="${s.id}"
+                                th:text="${s.name}">
+                        </option>
+                    </select>
+                    <button type="submit" class="btn-primary btn-small">OK</button>
+                </form>
+
+                <!-- USUWANIE -->
+                <form th:action="@{/userbooks/remove}" method="post" class="remove-form">
+                    <input type="hidden" name="userBookId" th:value="${b.id}"/>
+                    <input type="hidden" name="shelfId" th:value="${shelf.id}"/>
+                    <button type="submit" class="btn-delete btn-small">Usuń</button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

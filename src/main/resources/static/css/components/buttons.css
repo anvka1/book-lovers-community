@@ -1,0 +1,15 @@
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: .85;
+}

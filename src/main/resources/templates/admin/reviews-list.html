@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Moderacja recenzji</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+    <link rel="stylesheet" href="/css/pages/admin-reviews.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Książki</a>
+        <a th:href="@{/shelves}">Półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+<section class="container admin-section">
+
+    <a th:href="@{/admin}" class="link-accent">⟵ Powrót</a>
+    <h1>✏ Moderacja recenzji</h1>
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Użytkownik</th>
+                <th>Książka</th>
+                <th>Ocena</th>
+                <th>Komentarz</th>
+                <th>Akcja</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="r : ${reviews}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.username}"></td>
+                <td th:text="${r.bookTitle}"></td>
+                <td th:text="${r.rating}"></td>
+                <td th:text="${r.comment}"></td>
+                <td>
+                    <a th:href="@{'/admin/reviews/delete/' + ${r.id}}"
+                       class="btn-delete"
+                       onclick="return confirm('Czy na pewno usunąć recenzję?')">
+                        🗑 Usuń
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+</body>
+</html>

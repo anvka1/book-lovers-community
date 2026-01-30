@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Autorzy — Admin</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+    <link rel="stylesheet" href="/css/pages/admin-authors.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Książki</a>
+        <a th:href="@{/shelves}">Półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+<section class="container admin-section">
+
+    <a th:href="@{/admin}" class="link-accent">⟵ Powrót do panelu</a>
+
+    <h1>🖋 Autorzy</h1>
+
+    <div th:if="${errorMessage}" class="alert-error">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+
+    <!-- DODAWANIE AUTORA -->
+    <div class="admin-form-card small">
+
+        <h3>➕ Dodaj autora</h3>
+
+        <form th:action="@{/admin/authors/add}" method="post" class="admin-author-form">
+            <input type="text"
+                   name="name"
+                   placeholder="Nazwa autora"
+                   required>
+            <button type="submit" class="btn-primary">Dodaj</button>
+        </form>
+
+    </div>
+
+    <!-- LISTA AUTORÓW -->
+    <div class="table-wrapper">
+
+        <table class="admin-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nazwa</th>
+                <th>Akcje</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="a : ${authors}">
+                <td th:text="${a.id}"></td>
+                <td th:text="${a.name}"></td>
+                <td class="admin-actions">
+                    <form th:action="@{'/admin/authors/delete/' + ${a.id}}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit"
+                                class="btn-delete"
+                                onclick="return confirm('Usunąć autora?')">
+                            🗑 Usuń
+                        </button>
+
+                    </form>
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+</body>
+</html>

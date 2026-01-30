@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil użytkownika</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/profile.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+
+        <span sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}">Logowanie</a>
+            <a th:href="@{/auth/register}">Rejestracja</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+<div class="profile-layout container">
+
+    <!-- SIDEBAR -->
+    <aside class="profile-sidebar">
+
+        <img class="profile-avatar"
+             th:src="${user.avatarUrl != null ? user.avatarUrl : 'https://via.placeholder.com/150'}"
+             alt="Avatar"/>
+
+        <div class="profile-side-info">
+            <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+            <p><strong>Rola:</strong> <span th:text="${user.role}"></span></p>
+            <p><strong>Dołączył:</strong> <span th:text="${user.joinedAt}"></span></p>
+            <p>
+                <strong>Cel roczny:</strong>
+                <span th:text="${user.readingGoal != null ? user.readingGoal : 'brak'}"></span>
+            </p>
+        </div>
+
+        <div class="profile-side-actions">
+
+            <a th:href="@{/profile/edit}" class="btn-primary">
+                ✏ Edytuj profil
+            </a>
+
+            <form th:action="@{/profile/delete}" method="post"
+                  onsubmit="return confirm('Na pewno chcesz usunąć konto?');">
+
+                <button type="submit" class="btn-delete">
+                    🗑 Usuń konto
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="profile-main">
+
+        <section class="profile-main-card">
+            <h2><span th:text="${user.username}"></span></h2>
+            <p>
+                <strong>O mnie:</strong><br>
+                <span th:text="${user.bio != null ? user.bio : 'Brak opisu'}"></span>
+            </p>
+        </section>
+
+        <section class="profile-main-card">
+            <h3>📊 Statystyki czytelnicze</h3>
+            <p>
+                Przeczytane w tym roku:
+                <strong th:text="${user.booksReadThisYear != null ? user.booksReadThisYear : 0}"></strong>
+            </p>
+        </section>
+
+        <section class="profile-main-card">
+            <h3>💾 Backup profilu</h3>
+
+            <div class="profile-backup-row">
+                <a th:href="@{'/profile/export/json'}" class="btn-primary">⬇ Pobierz JSON</a>
+            </div>
+
+            <form th:action="@{'/profile/import'}" method="post" enctype="multipart/form-data" class="profile-import-form">
+                <input type="file" name="file" accept="application/json" required>
+                <button type="submit" class="btn-primary">📥 Importuj JSON</button>
+            </form>
+
+            <div th:if="${param.imported}" class="alert-success">✓ Import zakończony pomyślnie!</div>
+            <div th:if="${param.importError}" class="alert-error">⚠ Błąd podczas importu</div>
+            <div th:if="${param.updated}" class="alert-success">✓ Profil zaktualizowany!</div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

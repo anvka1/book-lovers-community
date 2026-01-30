@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Katalog książek</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+
+        <span sec:authorize="isAnonymous()">
+            <a th:href="@{/auth/login}">Logowanie</a>
+            <a th:href="@{/auth/register}">Rejestracja</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            <a th:href="@{/books}">Wszystkie książki</a>
+            <a th:href="@{/shelves}">Moje półki</a>
+            <a th:href="@{/profile}">Profil</a>
+            <a th:href="@{/auth/logout}">Wyloguj</a>
+        </span>
+    </nav>
+</header>
+
+<section class="books-section container">
+
+    <h1>📚 Katalog książek</h1>
+
+    <!-- 🔍 WYSZUKIWARKA -->
+    <form th:action="@{/books/search}" method="get" class="books-search">
+        <input type="text"
+               name="query"
+               placeholder="Szukaj tytuł / autor / ISBN"
+               th:value="${query}"
+               required>
+        <button type="submit" class="btn-primary">Szukaj</button>
+    </form>
+
+    <p class="books-query" th:if="${query != ''}">
+        Wyniki wyszukiwania dla: "<span th:text="${query}"></span>"
+    </p>
+
+    <!-- LISTA KSIĄŻEK -->
+    <div class="books-grid">
+
+        <div th:each="book : ${books}" class="card book-card">
+
+            <div class="title" th:text="${book.title}">Tytuł</div>
+            <div th:text="${book.authorName}">Autor</div>
+            <div>ISBN: <span th:text="${book.isbn}">123</span></div>
+            <div>Rok: <span th:text="${book.publicationYear}">2020</span></div>
+
+            <!-- ⭐ OCENA -->
+            <div class="rating-block" th:if="${book.reviewCount == null || book.reviewCount == 0}">
+                <span class="rating-none">Brak ocen</span>
+            </div>
+
+            <div class="rating-block"
+                 th:if="${book.reviewCount != null && book.reviewCount > 0}"
+                 th:with="rating=${(book.avgRating != null ? book.avgRating.intValue() : 0)}, max=10">
+
+                <span th:each="i : ${#numbers.sequence(1, rating)}" class="star-full">★</span>
+                <span th:each="i : ${#numbers.sequence(1, max - rating)}" class="star-empty">☆</span>
+
+                <span class="rating-count">
+                    (<span th:text="${book.reviewCount}"></span>)
+                </span>
+            </div>
+
+            <a th:href="@{'/books/' + ${book.id}}" class="book-link">
+                Szczegóły →
+            </a>
+
+        </div>
+    </div>
+
+    <p class="books-empty" th:if="${books.size() == 0}">
+        Brak książek do wyświetlenia.
+    </p>
+
+</section>
+
+</body>
+</html>

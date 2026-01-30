@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administratora</title>
+
+    <!-- FONTY -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-links">
+        <a th:href="@{/}">Strona główna</a>
+        <a th:href="@{/books}">Książki</a>
+        <a th:href="@{/shelves}">Półki</a>
+        <a th:href="@{/profile}">Profil</a>
+        <a th:href="@{/auth/logout}">Wyloguj</a>
+    </nav>
+</header>
+
+
+<section class="container admin-section">
+
+    <h1>⚙ Panel administratora</h1>
+
+    <div th:if="${param.imported}"
+         style="background:#d4edda; padding:14px; border-radius:12px; margin-bottom:25px;">
+        ✅ Zaimportowano <strong th:text="${param.imported}"></strong> książek do bazy!
+    </div>
+
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <h3>📚 Zarządzanie książkami</h3>
+            <div class="admin-actions">
+                <a th:href="@{/admin/books}" class="btn-primary">📖 Lista książek</a>
+                <a th:href="@{/admin/books/add}" class="btn-primary">➕ Dodaj książkę</a>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>🖋 Zarządzanie autorami</h3>
+            <div class="admin-actions">
+                <a th:href="@{/admin/authors}" class="btn-primary">📜 Lista autorów</a>
+                <a th:href="@{/admin/authors/add}" class="btn-primary">➕ Dodaj autora</a>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>👥 Zarządzanie użytkownikami</h3>
+            <div class="admin-actions">
+                <a th:href="@{/admin/users}" class="btn-primary">📋 Lista użytkowników</a>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>✏ Moderacja recenzji</h3>
+            <div class="admin-actions">
+                <a th:href="@{/admin/reviews}" class="btn-primary">🗂 Lista recenzji</a>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>🌐 Integracja z bazą książek</h3>
+
+            <form th:action="@{/admin/books/import}" method="get" class="admin-actions">
+                <input
+                        type="text"
+                        name="q"
+                        placeholder="np. Harry Potter"
+                        required
+                        style="padding:8px; border-radius:8px; border:1px solid #ccc;"
+                >
+
+                <button type="submit" class="btn-primary">
+                    ⬇ Importuj książki
+                </button>
+            </form>
+
+            <p style="margin-top:10px; font-size:13px; color:gray;">
+                Pobiera dane z OpenLibrary i automatycznie zapisuje w bazie.
+            </p>
+        </div>
+
+
+    </div>
+
+</section>
+
+</body>
+</html>
